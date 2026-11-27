@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "6fec0850-daa8-4ec5-89eb-f14bfb33e079",
+  "id": "201aac81-6111-4698-a9f2-3e53b647bffc",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "clientes": {
@@ -464,14 +464,29 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
+        },
+        "vigencia_inicio": {
+          "name": "vigencia_inicio",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "vigencia_fim": {
+          "name": "vigencia_fim",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
         }
       },
       "indexes": {
-        "ux_faixas_anexo_faixa": {
-          "name": "ux_faixas_anexo_faixa",
+        "ux_faixas": {
+          "name": "ux_faixas",
           "columns": [
             "anexo",
-            "faixa"
+            "faixa",
+            "vigencia_inicio"
           ],
           "isUnique": true
         }
@@ -1253,6 +1268,20 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
+        },
+        "vigencia_inicio": {
+          "name": "vigencia_inicio",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "vigencia_fim": {
+          "name": "vigencia_fim",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
         }
       },
       "indexes": {
@@ -1261,7 +1290,8 @@
           "columns": [
             "anexo",
             "faixa",
-            "tributo"
+            "tributo",
+            "vigencia_inicio"
           ],
           "isUnique": true
         }

@@ -9,7 +9,7 @@ import { sqliteTable, integer, text, real, uniqueIndex, index } from 'drizzle-or
 
 export const ANEXOS = ['I', 'II', 'III', 'IV', 'V'] as const;
 export const REGRAS_CNAE = ['normal', 'fator_r', 'transporte_icms'] as const;
-export const TRIBUTOS = ['IRPJ', 'CSLL', 'COFINS', 'PIS', 'CPP', 'ISS', 'ICMS', 'IPI'] as const;
+export const TRIBUTOS = ['IRPJ', 'CSLL', 'COFINS', 'PIS', 'CBS', 'IBS', 'CPP', 'ISS', 'ICMS', 'IPI'] as const;
 export const STATUS_PROPOSTA = ['rascunho', 'enviada', 'aceita', 'recusada', 'cancelada'] as const;
 export const TIPOS_PESSOA = ['PF', 'PJ'] as const;
 
@@ -82,7 +82,7 @@ export const cnae = sqliteTable('cnae', {
   ativo: integer('ativo', { mode: 'boolean' }).notNull().default(true),
 });
 
-/** Faixas de receita de cada anexo */
+/** Faixas de receita de cada anexo, por período de vigência */
 export const faixasSimples = sqliteTable(
   'faixas_simples',
   {
@@ -92,11 +92,13 @@ export const faixasSimples = sqliteTable(
     receitaAteCentavos: integer('receita_ate_centavos').notNull(),
     aliquotaNominalBp: integer('aliquota_nominal_bp').notNull(),
     parcelaDeduzirCentavos: integer('parcela_deduzir_centavos').notNull(),
+    vigenciaInicio: integer('vigencia_inicio').notNull(), // ano
+    vigenciaFim: integer('vigencia_fim'), // ano; null = sem prazo
   },
-  (t) => [uniqueIndex('ux_faixas_anexo_faixa').on(t.anexo, t.faixa)],
+  (t) => [uniqueIndex('ux_faixas').on(t.anexo, t.faixa, t.vigenciaInicio)],
 );
 
-/** Quanto de cada tributo compõe a alíquota do DAS, por anexo e faixa */
+/** Quanto de cada tributo compõe a alíquota do DAS, por anexo, faixa e vigência */
 export const reparticaoSimples = sqliteTable(
   'reparticao_simples',
   {
@@ -105,8 +107,10 @@ export const reparticaoSimples = sqliteTable(
     faixa: integer('faixa').notNull(),
     tributo: text('tributo', { enum: TRIBUTOS }).notNull(),
     percentualBp: integer('percentual_bp').notNull(), // 33,50% do DAS = 3350
+    vigenciaInicio: integer('vigencia_inicio').notNull(),
+    vigenciaFim: integer('vigencia_fim'),
   },
-  (t) => [uniqueIndex('ux_reparticao').on(t.anexo, t.faixa, t.tributo)],
+  (t) => [uniqueIndex('ux_reparticao').on(t.anexo, t.faixa, t.tributo, t.vigenciaInicio)],
 );
 
 // ===========================================================================

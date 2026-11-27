@@ -67,10 +67,12 @@ CREATE TABLE `faixas_simples` (
 	`faixa` integer NOT NULL,
 	`receita_ate_centavos` integer NOT NULL,
 	`aliquota_nominal_bp` integer NOT NULL,
-	`parcela_deduzir_centavos` integer NOT NULL
+	`parcela_deduzir_centavos` integer NOT NULL,
+	`vigencia_inicio` integer NOT NULL,
+	`vigencia_fim` integer
 );
 --> statement-breakpoint
-CREATE UNIQUE INDEX `ux_faixas_anexo_faixa` ON `faixas_simples` (`anexo`,`faixa`);--> statement-breakpoint
+CREATE UNIQUE INDEX `ux_faixas` ON `faixas_simples` (`anexo`,`faixa`,`vigencia_inicio`);--> statement-breakpoint
 CREATE TABLE `impostos_proposta` (
 	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
 	`proposta_id` integer NOT NULL,
@@ -177,10 +179,12 @@ CREATE TABLE `reparticao_simples` (
 	`anexo` text NOT NULL,
 	`faixa` integer NOT NULL,
 	`tributo` text NOT NULL,
-	`percentual_bp` integer NOT NULL
+	`percentual_bp` integer NOT NULL,
+	`vigencia_inicio` integer NOT NULL,
+	`vigencia_fim` integer
 );
 --> statement-breakpoint
-CREATE UNIQUE INDEX `ux_reparticao` ON `reparticao_simples` (`anexo`,`faixa`,`tributo`);--> statement-breakpoint
+CREATE UNIQUE INDEX `ux_reparticao` ON `reparticao_simples` (`anexo`,`faixa`,`tributo`,`vigencia_inicio`);--> statement-breakpoint
 CREATE TABLE `sequencia_propostas` (
 	`ano` integer PRIMARY KEY NOT NULL,
 	`ultimo_numero` integer DEFAULT 0 NOT NULL
