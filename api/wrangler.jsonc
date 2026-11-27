@@ -1,0 +1,17 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "adc-propostas-api",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-27",
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "adc-propostas-db",
+			"database_id": "a0dd546b-ed89-4a0e-9a0e-905d736c59da",
+			"migrations_dir": "migrations"
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
+}
